@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RGDN Mobile Shop</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Poppins, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: 0.3s;
+    }
+
+    :root {
+      --bg: #0d0d0d;
+      --text: white;
+      --card: rgba(255, 255, 255, 0.1);
+    }
+
+    .light {
+      --bg: #f4f4f4;
+      --text: #111;
+      --card: #ffffff;
+    }
+
+    header {
+      background: #111;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      color: gold;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+
+    #mobileGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .phone-card {
+      background: var(--card);
+      padding: 15px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      transform: scale(0.95);
+      transition: 0.3s;
+    }
+
+    .phone-card:hover {
+      transform: scale(1);
+      box-shadow: 0 0 25px gold;
+    }
+
+    .phone-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .phone-card h3 {
+      margin: 10px 0;
+      color: gold;
+    }
+
+    .specs p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #111;
+      color: gold;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    /* LOGIN PAGE */
+    #loginPage {
+      width: 350px;
+      margin: 120px auto;
+      background: var(--card);
+      padding: 25px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: gold;
+      color: black;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #c7a008;
+    }
+
+    #searchBar {
+      width: 300px;
+      padding: 12px;
+      margin: 20px auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    #themeBtn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: gold;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: black;
+      font-weight: bold;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<div id="themeBtn" onclick="toggleTheme()">Light / Dark</div>
+
+<!-- LOGIN -->
+<div id="loginPage" class="container" style="background: linear-gradient(135deg, #1e1e1e, #323232); box-shadow: 0 0 25px rgba(0,255,255,0.3); border: 2px solid rgba(0,255,255,0.4);">
+<h2 style="color:#00eaff; font-size:28px; letter-spacing:1px;">RGDN MOBILE</h2>
+<p style="opacity:0.7; margin-bottom:20px;">Login to RGDN Mobile Shop</p>
+
+
+<input type="text" id="user" placeholder="Username" style="background:#111; color:white; border:1px solid #00eaff;">
+<input type="password" id="pass" placeholder="Password" style="background:#111; color:white; border:1px solid #00eaff;">
+
+
+<button onclick="login()" style="background:#00eaff; color:black; font-size:16px; box-shadow:0 0 10px #00eaff;">Login</button>
+
+
+<p style="margin-top:15px; font-size:13px; opacity:0.6;">Best Mobile Only at RGDN<a href="#" style="color:#00eaff;">CONTACT NO:8799189858</a></p>
+</div>
+<!-- HOME PAGE -->
+<div id="homePage" class="hidden">
+  <header>RGDN Mobile Shop</header>
+
+  <input type="text" id="searchBar" placeholder="Search Mobile..." onkeyup="searchMobiles()">
+
+  <div id="mobileGrid"></div>
+  <footer>Contact: +91 8799189858 | RGDN Mobile Shop</footer>
+</div>
+
+<script>
+  const mobiles = [
+    { name: "iPhone 15 Pro Max", img: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg", specs: ["A17 Pro Chip", "48MP Camera", "4500mAh", "6.7-inch","Price ₹179900"] },
+    { name: "Samsung S24 Ultra", img: "https://www.samsungmobilepress.com/file/FC05AE750AD6EB0673D9E9D4C157D4FDCA91C0319D37B2827A4ACC850D3D124959298BB89A1D18EEB9531CE7B6BDB56BB43890C99A07EF46FFD865333FEC385C3A4ECDA52E32E217D32C2807BAAF403A9124FE24BD2AD9F141EA995A91D14E9095EC253173B6A26FE1DB745A586CC1ADDE7D6D440FA45C94CA365A5CF1A540E7", specs: ["Snapdragon 8 Gen 3", "200MP Camera", "5000mAh", "6.8-inch","Price ₹84999"] },
+    { name: "OnePlus 12", img: "https://image01.oneplus.net/media/202405/28/e2566b9853071dbb7fe9306713bbe51f.png", specs: ["Snapdragon 8 Gen 3", "50MP Camera", "5400mAh", "6.7-inch","Price ₹64999"] },
+    { name: "Xiaomi 14 Pro", img: "https://i.gadgets360cdn.com/products/large/Xiaomi-14-Pro-DB-709x800-1698330513.jpg?downsize=*:360", specs: ["Snapdragon 8 Gen 3", "50MP Camera", "4880mAh", "6.73-inch","Price ₹62300"] },
+    { name: "Realme GT 5", img: "https://fdn2.gsmarena.com/vv/bigpic/realme-gt5-150w.jpg", specs: ["Snapdragon 8 Gen 2", "50MP Camera", "5240mAh", "6.74-inch","Price ₹38990"] },
+    { name: "Vivo X100 Pro", img: "https://rukminim2.flixcart.com/image/480/640/xif0q/mobile/2/m/f/-original-imahgfmshhsgvehz.jpeg?q=90", specs: ["Dimensity 9300", "50MP ZEISS", "5400mAh", "6.78-inch","Price ₹84999"] },
+    { name: "iQOO 12", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi9IKZo44hrIyTlX-6gT9SC8uMNt3dO0YeBA&s", specs: ["Snapdragon 8 Gen 3", "50MP Camera", "5000mAh", "6.78-inch","Price ₹57776"] },
+    { name: "Google Pixel 8 Pro", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRo1oZLx7NsHegPqs079YjRzFvVkPibRaE4g&s", specs: ["Tensor G3", "50MP Camera", "5050mAh", "6.7-inch","Price₹79999"] },
+    { name: "Sony Xperia 1 V", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSUpQQhYFy2dyHg8GWYtmNTrAahu5T87skfA&s", specs: ["Snapdragon 8 Gen 2", "48MP Camera", "5000mAh", "6.5-inch","Price₹125990"] },
+    { name: "Asus ROG Phone 7", img: "https://www.dxomark.com/wp-content/uploads/medias/post-150836/Asus-ROG-Phone-7_-W_featured-image-packshot-review.jpg", specs: ["Snapdragon 8 Gen 2", "64MP Camera", "6000mAh", "6.78-inch","Price₹99999"] },
+    { name: "Moto Edge 40 Pro", img: "https://m.media-amazon.com/images/I/71NbcMrlZOL._AC_SY450_.jpg", specs: ["Snapdragon 8 Gen 2", "50MP Camera", "4600mAh", "6.7-inch","Price₹80500"] },
+    { name: "Redmi Note 13 Pro+", img: "https://rukminim2.flixcart.com/image/480/640/xif0q/mobile/u/5/f/-original-imagwu9fyya8h6mg.jpeg?q=90", specs: ["Dimensity 7200", "200MP Camera", "5100mAh", "6.67-inch","Price₹37000"] },
+    { name: "Oppo Find X7", img: "https://s7d1.scene7.com/is/image/dmqualcommprod/Find-X7-Ultra?$QC_Responsive$&fmt=png-alpha", specs: ["Dimensity 9300", "50MP Camera", "5000mAh", "6.82-inch","Price₹114728"] },
+    { name: "Honor Magic 6 Pro", img: "https://m.media-amazon.com/images/I/71+ztCd0AoL._AC_UF894,1000_QL80_.jpg", specs: ["Snapdragon 8 Gen 3", "50MP Camera", "5600mAh", "6.8-inch","Price₹103798"] },
+    { name: "Huawei P60 Pro", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiT76umHG-IvsYTssOTKyGVFskLdtAsqA2ag&s", specs: ["Snapdragon 8+", "48MP Camera", "4810mAh", "6.67-inch","Price₹67999"] },
+{ name: "Nubia RedMagic 9 Pro", img: "https://s.alicdn.com/@sc04/kf/H015dd71708f746e19e3bf95d362b40ebx.jpg", specs: ["Snapdragon 8 Gen 3", "50MP Camera", "6500mAh", "6.8-inch","Price₹76999"] },
+{ name: "Tecno Phantom X2 Pro", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZvvE_1njr6SrjPzGpIi9m63l7crxebKATgw&s", specs: ["Dimensity 9000", "50MP Camera", "5160mAh", "6.8-inch","Price₹49899"] },
+{ name: "Infinix Zero 30 5G", img: "https://m.media-amazon.com/images/I/511Di+XT3ML.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_PIRIOFOUR-medium,BottomLeft,30,-20_ZJPHNwYW4gZm9yZWdyb3VuZD0iIzU2NTk1OSIgZm9udD0iQW1hem9uRW1iZXIgNTAiID4xMjA8L3NwYW4+,500,900,420,420,0,0_QL100_.jpg", specs: ["Dimensity 8020", "108MP Camera", "5000mAh", "6.78-inch","Price₹18799"] },
+{ name: "Poco F6 Pro", img: "https://m.media-amazon.com/images/I/51LX43O7TiL._AC_UF1000,1000_QL80_.jpg", specs: ["Snapdragon 8+ Gen 1", "64MP Camera", "5160mAh", "6.67-inch","Price₹30000"] },
+{ name: "Samsung A55", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlywLRnLJLIxqIPFUNpSpr8MsdQBDKCC01aQ&s", specs: ["Exynos 1480", "50MP Camera", "5000mAh", "6.6-inch","Price₹26000"] }
+  ];
+
+  const grid = document.getElementById("mobileGrid");
+
+
+function loadMobiles(list) {
+grid.innerHTML = "";
+list.forEach(phone => {
+const card = document.createElement("div");
+card.className = "phone-card";
+card.innerHTML = `
+<img src="${phone.img}" alt="${phone.name}">
+<h3>${phone.name}</h3>
+<h4 style="color:lightgreen;">Price:Check on Bottom</h4>
+<div class=\"specs\">${phone.specs.map(s => `<p>• ${s}</p>`).join("")}</div>
+<button style=\"margin-top:10px;padding:10px 15px;background:gold;color:black;border:none;border-radius:8px;cursor:pointer;font-weight:bold;\" onclick=\"order('${phone.name}')\">Order Now</button>
+<button 
+  style="margin-top:10px;padding:10px 15px;background:gold;color:black;border:none;border-radius:8px;cursor:pointer;font-weight:bold;" 
+  onclick="addToCart('${phone.name}', ${phone.price})">
+  ADD TO CART
+</button>
+`;
+grid.appendChild(card);
+});  }
+
+  loadMobiles(mobiles);
+
+  function login() {
+    if (user.value && pass.value) {
+      loginPage.classList.add("hidden");
+      homePage.classList.remove("hidden");
+    } else alert("Enter username & password");
+  }
+
+  function searchMobiles() {
+    const text = searchBar.value.toLowerCase();
+    const filtered = mobiles.filter(m => m.name.toLowerCase().includes(text));
+    loadMobiles(filtered);
+
+  }
+
+
+  function toggleTheme() {
+    document.body.classList.toggle("light");
+  }
+function order(name) {
+const method = prompt(`Order for: ${name}
+Choose Payment Method:
+1. Online
+2. UPI
+3. Debit Card
+4. Cash on Delivery`);
+
+
+let msg = '';
+if (method === '1') msg = 'You selected Online Payment.';
+else if (method === '2') msg = 'You selected UPI Payment.';
+else if (method === '3') msg = 'You selected Debit Card Payment.';
+else if (method === '4') msg = 'Cash on Delivery selected.';
+else msg = 'Invalid option!';
+
+
+alert(msg);
+}
+let cart = [];
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    alert(name + " added to cart!");
+    console.log("Current Cart:", cart);
+}
+</script>
+<footer>
+<p>&copy;2025 RGDN Mobiles.All rights reserved.</p>
+</body>
+</html>
